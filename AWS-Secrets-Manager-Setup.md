@@ -61,6 +61,9 @@ vecr-garage/
 | キー | 説明 | 備考 |
 |-----|------|------|
 | `flask_secret_key` | Flaskセッション用シークレットキー | |
+| `SECRET_KEY` | Flaskセッション用シークレットキー | member-manager用 |
+| `ADMIN_USERNAME` | 管理者ユーザー名 | member-manager用 |
+| `ADMIN_PASSWORD` | 管理者パスワード | member-manager用 |
 | `MEMBER_DB_HOST` | PostgreSQLホスト名 | ローカル: `db-member`、RDS移行後は不要 |
 | `MEMBER_DB_PORT` | PostgreSQLポート | ローカル: `5432`、RDS移行後は不要 |
 | `MEMBER_DB_USER` | PostgreSQLユーザー名 | RDS移行後は不要 |
@@ -87,6 +90,9 @@ aws secretsmanager create-secret \
   --name vecr-garage-dev-app-secrets \
   --secret-string '{
     "flask_secret_key": "your-secret-key",
+    "SECRET_KEY": "your-secret-key",
+    "ADMIN_USERNAME": "Admin",
+    "ADMIN_PASSWORD": "your-admin-password",
     "MEMBER_DB_HOST": "db-member",
     "MEMBER_DB_PORT": "5432",
     "MEMBER_DB_USER": "testuser",
@@ -102,6 +108,9 @@ aws secretsmanager put-secret-value \
   --secret-id vecr-garage-dev-app-secrets \
   --secret-string '{
     "flask_secret_key": "your-secret-key",
+    "SECRET_KEY": "your-secret-key",
+    "ADMIN_USERNAME": "Admin",
+    "ADMIN_PASSWORD": "your-admin-password",
     "MEMBER_DB_HOST": "db-member",
     "MEMBER_DB_PORT": "5432",
     "MEMBER_DB_USER": "testuser",
